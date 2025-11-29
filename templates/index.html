@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tuberculosis X-ray Diagnosis</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Upload Chest X-ray</h1>
+    <h2>
+      A deep learning–based web application for early detection of pulmonary
+      Tuberculosis using chest radiographs. Responsive AI ensures accurate,
+      scalable, and clinically relevant diagnostic support.
+    </h2>
+    <form action="/" method="post" enctype="multipart/form-data">
+      <input
+        type="file"
+        name="xray"
+        class="file"
+        accept=".dcm,.png,.jpg,.jpeg"
+        required
+      />
+      <button type="submit" class="file">Diagnose</button>
+    </form>
+
+    {% if prediction %}
+    <h2>Prediction: {{ prediction }}</h2>
+    <h3>Confidence: {{ confidence }}</h3>
+    {% endif %}
+  </body>
+</html>
